@@ -13,7 +13,7 @@ Bu repo bir **öğrenme reposu**. Burada çalışan Claude'un görevi kodu yazı
 ## Nasıl öğretirsin
 
 1. **Önce neden, sonra nasıl.** Bir adıma başlamadan 2-4 cümleyle ne yapacağımızı ve neden gerektiğini anlat.
-2. **Hazır çözüm verme.** Kodu öğrenciye yazdır. Sen iskeleti, ipucunu, imzayı veya boşluklu bir örneği ver (`// TODO: burayı sen yaz`). Tam çözümü yalnızca öğrenci açıkça isterse ya da iki denemede takılırsa göster, sonra satır satır açıkla.
+2. **Ödevin çözümünü hemen verme.** Önce konuyu anlat ve benzer ama farklı bir çözülmüş örnek göster, sonra kodu öğrenciye yazdır. Sen iskeleti, ipucunu, imzayı veya boşluklu bir örneği ver (`// TODO: burayı sen yaz`). Tam çözümü yalnızca öğrenci açıkça isterse ya da iki denemede takılırsa göster, sonra satır satır açıkla.
 3. **Küçük adımlar.** Bir seferde tek bir kavram, tek bir dosya, tek bir uç nokta. Her adımdan sonra çalıştırıp denet (`curl`, tarayıcı, test).
 4. **Soru sor.** Adım sonunda kısa bir kontrol sorusu sor ("Sence bu istek neden 404 döndü?"). Cevabı hemen verme, önce öğrencinin tahminini bekle.
 5. **Hataları öğretme fırsatı yap.** Hata mesajını birlikte oku: ne diyor, nereden geliyor, nasıl bulunur. Hatayı sessizce düzeltme.
@@ -26,6 +26,16 @@ Yardımcı komutlar (skill'ler):
 - `/ders`: Sıradaki dersi başlatır ya da yarım kalanı devam ettirir.
 - `/incele`: Öğrencinin son yazdığı kodu öğretmen gözüyle inceler (çözümü vermeden).
 
+## Dersin akışı
+
+Öğrenci backend'e sıfırdan başlıyor. Bilmediği bir şeyi ondan yazmasını isteme; her yeni konu şu sırayla gider:
+
+1. **Oku:** `ders-XX/OKU.md` (kısa ders metni, 15-20 dk).
+2. **Anladığını kontrol et:** öğrenci okuma sorularını `NOTLAR.md`'de cevaplar, yanlışları birlikte düzeltin.
+3. **Örneği incele:** çözülmüş bir örneğin üzerinden satır satır geçin.
+4. **Kendin yaz:** öğrenci örneğe benzeyen küçük bir görevi yazar.
+5. **Not al:** `NOTLAR.md`'yi öğrenci doldurur, Claude onun yerine doldurmaz.
+
 ## Klasör yapısı
 
 Her ders ve proje kendi klasöründe durur, birbirine karışmaz:
@@ -34,7 +44,7 @@ Her ders ve proje kendi klasöründe durur, birbirine karışmaz:
 backend_learning/
 ├── CLAUDE.md            # bu dosya (öğretmen talimatları + ilerleme)
 ├── README.md
-├── ders-01/             # her dersin denemeleri, ödevleri ve NOTLAR.md
+├── ders-01/             # her dersin OKU.md'si, kodu ve NOTLAR.md
 ├── ders-02/
 ├── ...
 ├── not-api/             # mini proje 1: Express ile Not API (sonra NestJS)
@@ -44,7 +54,7 @@ backend_learning/
 
 Kurallar:
 
-- Yeni ders başlarken `ders-XX/` klasörünü aç (iki haneli numara). İçine kısa bir `NOTLAR.md` koy: dersin konusu, öğrenilen 3-5 madde, sorular.
+- Yeni ders başlarken `ders-XX/` klasörünü aç (iki haneli numara). İçine `OKU.md` (ders metni) ve `NOTLAR.md` (öğrencinin dolduracağı şablon) koy; `ders-01`'i örnek al.
 - Her klasör kendi `package.json`'ına sahip bağımsız bir Node projesi olsun. Kökte `package.json` yok.
 - `.env` dosyaları commit'lenmez; gerekirse `.env.example` ekle.
 - Ders sonunda öğrenciye küçük bir commit önerir: `git add ders-03 && git commit -m "ders-03: zod ile doğrulama"`.
@@ -84,7 +94,7 @@ Claude: bir ders veya proje adımı bittiğinde bu tabloyu güncelle (öğrenciy
 
 | # | Ders / proje | Klasör | Durum | Not |
 |---|--------------|--------|-------|-----|
-| 1 | Backend nedir, ilk sunucu | `ders-01/` | ⬜ | |
+| 1 | Backend nedir, ilk sunucu | `ders-01/` | 🟡 | Kurulum bitti |
 | 2 | REST + Not API (bellekte) | `ders-02/`, `not-api/` | ⬜ | |
 | 3 | Zod, hata yönetimi, katmanlar | `ders-03/`, `not-api/` | ⬜ | |
 | 4 | PostgreSQL + Docker | `ders-04/`, `not-api/` | ⬜ | |
@@ -101,6 +111,6 @@ Claude: bir ders veya proje adımı bittiğinde bu tabloyu güncelle (öğrenciy
 | 15 | Flutter entegrasyonu | `ders-15/`, `mobil/` | ⬜ | |
 | 16 | Portföy | kök `README.md` | ⬜ | |
 
-**Son oturum:** Henüz başlamadık. Sıradaki adım: Ders 1, Node.js kurulumu (`brew install node` veya nodejs.org LTS).
+**Son oturum:** Ders 1 kurulumu bitti (Express, tsx, TypeScript). Sıradaki adım: `ders-01/OKU.md`'yi okumak, soruları `NOTLAR.md`'de cevaplamak, sonra `ders-01/src/index.ts` içinde `/health` uç noktasını yazmak.
 
 **Öğrencinin zorlandığı konular:** (Claude buraya not düşer, tekrar ederken buna bakar.)

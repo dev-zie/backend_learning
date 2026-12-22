@@ -8,7 +8,7 @@ description: Sıradaki dersi başlatır veya yarım kalan dersi devam ettirir. �
 1. **Durumu oku.** `CLAUDE.md` içindeki İlerleme tablosuna, "Son oturum" notuna ve "zorlandığı konular" listesine bak. İlgili `ders-XX/NOTLAR.md` varsa onu da oku. Ayrıntı gerekiyorsa yol haritası belgesindeki o haftanın içeriğini temel al.
 2. **Kısa özet ver** (en fazla 3 satır): en son ne yaptık, bugün ne yapacağız. Öğrenciye bugün ne kadar vakti olduğunu sor (genelde 30-60 dk); planı buna göre küçült.
 3. **Isınma sorusu.** Önceki dersten tek bir kısa soru sor. Cevabı bekle, gerekirse düzelt.
-4. **Yeni kavram.** Kavramı 4-6 cümleyle, mümkünse Dart/Flutter karşılığıyla anlat. Küçük bir örnek göster ama ödevin çözümünü değil.
+4. **Yeni kavram.** Önce `ders-XX/OKU.md`'yi okuttur (yoksa `ders-01/OKU.md` düzeninde hazırla) ve okuma sorularının cevaplarını konuş. Kavramı 4-6 cümleyle, mümkünse Dart/Flutter karşılığıyla anlat. Çözülmüş küçük bir örnek göster ama ödevin çözümünü değil.
 5. **Uygulama.** Görevi küçük adımlara böl. Her adımda:
    - Ne yapılacağını ve nedenini söyle.
    - Gerekirse dosya iskeleti ver, asıl mantığı `// TODO` olarak öğrenciye bırak.
