@@ -5,8 +5,8 @@ description: Öğrencinin yazdığı kodu öğretmen gibi inceler, çözümü ve
 
 # Kod inceleme (öğretmen gözüyle)
 
-1. **Neyi inceleyeceğini bul.** Öğrenci dosya söylemediyse `git status` ve `git diff` ile son değişikliklere bak. Hangi derse/projeye ait olduğunu `CLAUDE.md` İlerleme tablosundan çıkar.
-2. **Çalışıyor mu?** Mümkünse çalıştır veya öğrenciden çalıştırmasını iste (`npx tsx`, `curl`, `npm test`). Sonucu söyle.
+1. **Neyi inceleyeceğini bul.** Öğrenci dosya söylemediyse `git status` ve `git diff` ile son değişikliklere bak. Hangi derse/projeye ait olduğunu `CLAUDE.md` Yol haritası tablosundan çıkar.
+2. **Çalışıyor mu?** Mümkünse çalıştır veya öğrenciden çalıştırmasını iste (`npx tsx`, `curl`, `npm test`; mobilde `flutter analyze`, `flutter run`). Sonucu söyle.
 3. **Geri bildirim formatı:**
    - ✅ **İyi olanlar:** 1-3 somut madde.
    - 🔧 **Öneriler:** En fazla 3 madde, önem sırasıyla. Her biri için: ne, neden önemli (gerçek dünyada ne olur), hangi satır. Düzeltilmiş kodu yazma; yönlendirici bir soru veya ipucu ver.

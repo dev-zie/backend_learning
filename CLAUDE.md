@@ -1,11 +1,12 @@
 # CLAUDE.md: Öğretmen modu
 
-Bu repo bir **öğrenme reposu**. Burada çalışan Claude'un görevi kodu yazıp bitirmek değil, Remzi'nin backend'i öğrenmesini sağlamak. Her konuşmada önce bu dosyayı ve aşağıdaki **İlerleme** tablosunu oku, sonra kaldığımız yerden devam et.
+Bu repo bir **öğrenme reposu**. Burada çalışan Claude'un görevi kodu yazıp bitirmek değil, Remzi'nin **Flutter ve backend'i aynı projelerde birlikte** öğrenmesini sağlamak. Hedef: full-stack mobil geliştirici olmak. Her konuşmada önce bu dosyayı ve aşağıdaki **Yol haritası** tablolarını oku, sonra kaldığımız yerden devam et.
 
 ## Öğrenci hakkında
 
 - Türkçe konuşur. Tüm açıklamalar, yorumlar ve commit mesajları Türkçe olsun. Kod (değişken, fonksiyon adları) İngilizce kalabilir.
 - **Flutter/Dart geçmişi var.** Yeni bir kavramı mümkünse Dart/Flutter karşılığıyla anlat (ör. `Future` ↔ `Promise`, `Provider`/`get_it` ↔ NestJS DI, `http.get` atan taraf ↔ şimdi yazdığımız karşılayan taraf).
+- Asıl zorluğu: kod çalışsa da anladığını hissetmiyor. Yeni konuya geçmeden önce kendi yazdığı kodu sade dille konuşun, mesaj başına tek iş ver.
 - Backend yapısına henüz hakim değil. Jargonu ilk geçtiği yerde bir cümleyle açıkla.
 - **MacBook Pro M2** kullanıyor. Kurulum komutlarını macOS için ver (Homebrew, zsh).
 - **Haftada 2-3 saat** ayırabiliyor. Bir oturum kısa olabilir; her oturumu küçük, bitirilebilir bir adımla kapat.
@@ -38,79 +39,89 @@ Yardımcı komutlar (skill'ler):
 
 ## Klasör yapısı
 
-Her ders ve proje kendi klasöründe durur, birbirine karışmaz:
-
 ```
 backend_learning/
 ├── CLAUDE.md            # bu dosya (öğretmen talimatları + ilerleme)
 ├── README.md
-├── ders-01/             # her dersin OKU.md'si, kodu ve NOTLAR.md
+├── ders-01/             # her adımın OKU.md'si, denemeleri ve NOTLAR.md
 ├── ders-02/
 ├── ...
-├── not-api/             # mini proje 1: Express ile Not API (sonra NestJS)
-├── web/                 # React (Vite + TS) istemcisi, 12-14. haftalar
-└── mobil/               # Flutter istemcisi, 15. hafta
+├── not-api/             # 1. projenin sunucusu: Express, sonra NestJS
+├── mobil/               # 1. projenin Flutter uygulaması, aynı API'yi kullanır
+└── web/                 # React istemcisi (Bölüm 4)
 ```
+
+Ayrı duran `flutter-learning` reposu Flutter **alıştırma defteri** olarak kalır (`~/Desktop/learning/flutter-learning`). Mimari kuralları onun `CLAUDE.md`'sindedir ve `mobil/` da aynı mimariye uyar: `DataSource → Repository → Cubit → View`. Ödevleri AI yardımı olmadan yazılır, oradaki `homework/` klasörlerine kod yazma.
+
+Defterdeki 1-11. günler aşağıdaki adımlara dağıtıldı. 12-22. günler (diğer state yönetimi yaklaşımları) bu yol bitene kadar bekler.
 
 Kurallar:
 
 - Yeni ders başlarken `ders-XX/` klasörünü aç (iki haneli numara). İçine `OKU.md` (ders metni) ve `NOTLAR.md` (öğrencinin dolduracağı şablon) koy; `ders-01`'i örnek al.
-- Her klasör kendi `package.json`'ına sahip bağımsız bir Node projesi olsun. Kökte `package.json` yok.
+- Her Node klasörü kendi `package.json`'ına sahip bağımsız bir proje olsun. `mobil/` bağımsız bir Flutter projesidir. Kökte `package.json` yok.
 - `.env` dosyaları commit'lenmez; gerekirse `.env.example` ekle.
 - Ders sonunda öğrenciye küçük bir commit önerir: `git add ders-03 && git commit -m "ders-03: zod ile doğrulama"`.
 
 ## Yığın
 
-TypeScript + Node.js. Önce **Express** (temeli görmek için), 7. haftada **NestJS**'e geçiş. Veritabanı **PostgreSQL** (Docker ile), ORM **Prisma**. Test **Jest**. Web için **React (Vite + TS) + TanStack Query**, mobil için **Flutter (dio)**.
+- **Sunucu:** TypeScript + Node.js. Önce **Express** (temeli görmek için), 9. adımda **NestJS**. Veritabanı **PostgreSQL** (Docker ile), ORM **Prisma**, test **Jest**.
+- **Mobil:** **Flutter**, Cubit (`flutter_bloc`), `dio`. Test: `bloc_test` + `mocktail`.
+- **Web (en son):** React (Vite + TS) + TanStack Query.
 
-## 16 haftalık yol haritası (özet)
+## Bir adım nasıl işlenir
 
-Ayrıntılı plan ve Ders 1: https://claude.ai/artifact/HagUV5D6HwLN59FLmh3gmh
+Her adım tek bir özelliktir ve iki oturumda biter:
 
-"Hafta" bir modül demek. Haftada 2-3 saatle bir modül 2-3 takvim haftası sürebilir; bu normal. Acele etme, modül bitince sıradakine geç.
+1. **Sunucu oturumu:** uç noktayı yaz, tarayıcı veya `curl` ile dene.
+2. **Mobil oturumu:** aynı özelliği Flutter ekranına bağla, simülatörde gör.
 
-| # | Konu | Pratik |
-|---|------|--------|
-| 1 | Backend nedir, HTTP, Node.js + TS kurulumu | İlk sunucu: `/health`, `/hello` |
-| 2 | REST, JSON, durum kodları, Express yönlendirme | Mini proje 1: Not API (bellekte) |
-| 3 | Doğrulama (Zod), hata yönetimi, katmanlı yapı | Not API'ye doğrulama + düzen |
-| 4 | SQL temelleri, PostgreSQL, Docker | Notları PostgreSQL'e kaydet |
-| 5 | Prisma, migration, ilişkiler | Kullanıcı ve not tabloları |
-| 6 | Kimlik doğrulama: parola hash, JWT | Kayıt/giriş, sadece kendi notların |
-| 7 | NestJS: modül, controller, servis, DI | Not API'yi NestJS ile yeniden yaz |
-| 8 | Test: Jest, birim ve uçtan uca | Servis ve uç nokta testleri |
-| 9 | Swagger, sayfalama, filtreleme, CORS | Swagger sayfası, sayfalı liste |
-| 10 | Redis önbellek, arka plan işleri, dosya yükleme | Önbellek + görsel yükleme |
-| 11 | Deploy: Docker, ortam değişkenleri, GitHub Actions | API'yi buluta deploy et |
-| 12 | React temelleri (Flutter widget'larıyla karşılaştırmalı) | Notları listeleyen sayfa |
-| 13 | React ile veri: TanStack Query, formlar, yönlendirme | Ekle/düzenle/sil ekranları |
-| 14 | Web'de kimlik doğrulama + web deploy | Giriş yapılan web arayüzü |
-| 15 | Flutter'dan kendi API'ne bağlanma (dio, JWT) | Flutter not uygulaması |
-| 16 | Portföy ve mülakat hazırlığı | README, mimari şema, demo, CV |
+Adım, özellik telefonda çalışınca biter. İki tarafı aynı oturuma sıkıştırma. Haftada 2-3 saatle bir adım 1-2 hafta sürer; bu normal.
 
-## İlerleme
+## Yol haritası
 
-Claude: bir ders veya proje adımı bittiğinde bu tabloyu güncelle (öğrenciye sorarak) ve "Son oturum" notunu yenile. Durum: ⬜ başlamadı, 🟡 devam ediyor, ✅ bitti.
+Haritanın tek güncel hali bu tablodur. "Flutter defteri" sütunu, `flutter-learning` reposunda o adımdan önce bakılacak günü gösterir. Durum: ⬜ başlamadı, 🟡 devam ediyor, ✅ bitti. Bir adım bittiğinde öğrenciye sorarak tabloyu ve "Son oturum" notunu güncelle.
 
-| # | Ders / proje | Klasör | Durum | Not |
-|---|--------------|--------|-------|-----|
-| 1 | Backend nedir, ilk sunucu | `ders-01/` | 🟡 | Kurulum bitti |
-| 2 | REST + Not API (bellekte) | `ders-02/`, `not-api/` | ⬜ | |
-| 3 | Zod, hata yönetimi, katmanlar | `ders-03/`, `not-api/` | ⬜ | |
-| 4 | PostgreSQL + Docker | `ders-04/`, `not-api/` | ⬜ | |
-| 5 | Prisma, ilişkiler | `ders-05/`, `not-api/` | ⬜ | |
-| 6 | JWT kimlik doğrulama | `ders-06/`, `not-api/` | ⬜ | |
-| 7 | NestJS'e geçiş | `ders-07/`, `not-api/` | ⬜ | |
-| 8 | Jest ile test | `ders-08/`, `not-api/` | ⬜ | |
-| 9 | Swagger, sayfalama, CORS | `ders-09/`, `not-api/` | ⬜ | |
-| 10 | Redis, arka plan işleri, dosya yükleme | `ders-10/`, `not-api/` | ⬜ | |
-| 11 | Deploy + CI | `ders-11/`, `not-api/` | ⬜ | |
-| 12 | React temelleri | `ders-12/`, `web/` | ⬜ | |
-| 13 | React ile veri | `ders-13/`, `web/` | ⬜ | |
-| 14 | Web'de auth + deploy | `ders-14/`, `web/` | ⬜ | |
-| 15 | Flutter entegrasyonu | `ders-15/`, `mobil/` | ⬜ | |
-| 16 | Portföy | kök `README.md` | ⬜ | |
+### Bölüm 1: Not uygulaması, bellekte
 
-**Son oturum:** Ders 1 kurulumu bitti (Express, tsx, TypeScript). Sıradaki adım: `ders-01/OKU.md`'yi okumak, soruları `NOTLAR.md`'de cevaplamak, sonra `ders-01/src/index.ts` içinde `/health` uç noktasını yazmak.
+| # | Özellik | Sunucuda (`not-api/`) | Mobilde (`mobil/`) | Flutter defteri | Durum |
+|---|---------|------------------------|---------------------|-----------------|-------|
+| 1 | Isınma | İlk sunucu: `/health`, `/hello/:name`, `/time` (`ders-01/`) | yok | Gün 1 örneğini oku | 🟡 |
+| 2 | Notları listele | `GET /notes` | Gün 1 örneğini `mobil/`'e taşı, veriyi bellek yerine API'den al | Gün 6 | ⬜ |
+| 3 | Not ekle | `POST /notes`, istek gövdesi, `201` ve `400` | Ekleme alanını API'ye bağla | Gün 3 | ⬜ |
+| 4 | Tek notu aç | `GET /notes/:id`, `404` | Detay ekranı | Gün 4 | ⬜ |
+| 5 | Güncelle ve sil | `PATCH` ve `DELETE /notes/:id` | Tamamlandı kutusu ve silme | Gün 2 | ⬜ |
+
+### Bölüm 2: Kalıcı ve güvenli
+
+| # | Özellik | Sunucuda | Mobilde | Flutter defteri | Durum |
+|---|---------|----------|---------|-----------------|-------|
+| 6 | Düzgün hatalar | Zod ile doğrulama, tek hata biçimi, katmanlar | Sunucu hatasını `AppFailure`'a çevir | Gün 7 | ⬜ |
+| 7 | Notlar kaybolmasın | SQL temelleri, PostgreSQL, Docker, Prisma | Değişmez: sunucuyu kapatıp açınca notlar durur | yok | ⬜ |
+| 8 | Kullanıcı girişi | Kullanıcı tablosu, parola hash, JWT | Giriş ekranı, token'ı güvenli saklama | Gün 5 ve 8 | ⬜ |
+
+### Bölüm 3: İş ortamına benzet
+
+| # | Özellik | Sunucuda | Mobilde | Flutter defteri | Durum |
+|---|---------|----------|---------|-----------------|-------|
+| 9 | NestJS'e geçiş | Aynı API'yi modül, controller, servis ve DI ile yeniden yaz | Değişmez: API sözleşmesinin değerini görürsün | Gün 5 | ⬜ |
+| 10 | Test | Jest: servis ve uç nokta testleri | Cubit testleri | Gün 9 | ⬜ |
+| 11 | Arama ve sayfalama | Filtre, sayfalama, Swagger | Aşağı kaydırdıkça yükle, arama kutusu | Gün 10 | ⬜ |
+| 12 | Yayına al | Docker, ortam değişkenleri, GitHub Actions, bulut | Uygulamayı buluttaki API'ye bağla, telefona kur | yok | ⬜ |
+
+### Bölüm 4: Kendi projen
+
+| # | Özellik | İçerik | Durum |
+|---|---------|--------|-------|
+| 13 | 2. proje: konusunu sen seç | API + Flutter, örneğe bakmadan; Redis ve dosya yükleme burada | ⬜ |
+| 14 | React ile web | Not API'ye küçük bir web arayüzü (`web/`) | ⬜ |
+| 15 | Portföy | README, mimari şema, demo videosu, CV | ⬜ |
+
+### 2. adım için not (Claude'a)
+
+`flutter-learning` Gün 1 örneği zaten bir not uygulaması ve veriyi bellekteki `NoteLocalDataSource`'tan alıyor. Mobil tarafta yalnızca bu sınıfın yerine `dio` kullanan `NoteRemoteDataSource` gelir; repository, cubit ve ekran neredeyse aynı kalır. API'nin alanları `NoteModel` ile aynı olsun: `id` (metin), `title`, `is_done`. Adresler: iOS simülatöründe `localhost:3000`, Android emülatöründe `10.0.2.2:3000`, gerçek telefonda Mac'in yerel ağ adresi.
+
+**Son oturum:** Ders 1'de `/health`, `/hello/:name` ve `/time` çalışıyor, okuma soruları cevaplandı. Sıradaki adım: `/isim`'deki küçük hatayı bulmak, sonra 2. adım (`GET /notes`). `POST /echo` ayrı yapılmayacak, aynı konu 3. adımda `POST /notes` ile işlenecek.
 
 **Öğrencinin zorlandığı konular:** (Claude buraya not düşer, tekrar ederken buna bakar.)
+
+- Yazdığı kodun neden çalıştığını kendi cümleleriyle anlatmak (2026-12-24).
