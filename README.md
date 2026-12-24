@@ -1,9 +1,9 @@
 # backend_learning
 
-Flutter geçmişinden full-stack + mobil geliştiriciliğe: TypeScript, Node.js, Express, NestJS, PostgreSQL, React ve Flutter ile 16 haftalık öğrenme reposu.
+Full-stack mobil geliştirici olma yolum. Her adımda tek bir özellik yazıyorum: önce sunucu tarafı (TypeScript, Express, sonra NestJS ve PostgreSQL), sonra aynı özelliğin Flutter ekranı.
 
-- Yol haritası: https://claude.ai/artifact/HagUV5D6HwLN59FLmh3gmh
-- İlerleme tablosu: [CLAUDE.md](CLAUDE.md) içindeki "İlerleme" bölümü
+- Yol haritası ve ilerleme: [CLAUDE.md](CLAUDE.md) içindeki "Yol haritası" bölümü
+- Flutter alıştırma defterim: [flutter-learning](https://github.com/dev-zie/flutter-learning)
 
 ## Claude Code ile nasıl çalışıyorum
 
@@ -25,6 +25,6 @@ Bu repoda Claude Code öğretmen gibi davranır ([CLAUDE.md](CLAUDE.md)): her ad
 | Klasör | İçerik |
 |--------|--------|
 | `ders-XX/` | Her dersin denemeleri, ödevleri ve `NOTLAR.md` |
-| `not-api/` | Ana proje: Not API (Express, sonra NestJS) |
-| `web/` | React istemcisi |
-| `mobil/` | Flutter istemcisi |
+| `not-api/` | 1. projenin sunucusu: Not API (Express, sonra NestJS) |
+| `mobil/` | 1. projenin Flutter uygulaması, aynı API'yi kullanır |
+| `web/` | React istemcisi (en son) |
