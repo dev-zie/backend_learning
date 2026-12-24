@@ -20,6 +20,11 @@ app.get("/time", (req, res) => {
     res.json({ time: date.toISOString() });
 })
 
+app.get("/isim", (req, res) => {
+    const name = "remzi";
+    res.json({ name: name.toUpperCase() });
+});
+
 app.listen(3000, () => {                       // 5ƒ
     console.log("Sunucu hazır");
 });
