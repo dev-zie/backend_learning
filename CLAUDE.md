@@ -120,7 +120,7 @@ Haritanın tek güncel hali bu tablodur. "Flutter defteri" sütunu, `flutter-lea
 
 `flutter-learning` Gün 1 örneği zaten bir not uygulaması ve veriyi bellekteki `NoteLocalDataSource`'tan alıyor. Mobil tarafta yalnızca bu sınıfın yerine `dio` kullanan `NoteRemoteDataSource` gelir; repository, cubit ve ekran neredeyse aynı kalır. API'nin alanları `NoteModel` ile aynı olsun: `id` (metin), `title`, `is_done`. Adresler: iOS simülatöründe `localhost:3000`, Android emülatöründe `10.0.2.2:3000`, gerçek telefonda Mac'in yerel ağ adresi.
 
-**Son oturum:** Ders 1'de `/health`, `/hello/:name` ve `/time` çalışıyor, okuma soruları cevaplandı. Sıradaki adım: `/isim`'deki küçük hatayı bulmak, sonra 2. adım (`GET /notes`). `POST /echo` ayrı yapılmayacak, aynı konu 3. adımda `POST /notes` ile işlenecek.
+**Son oturum:** Ders 1'in kodu bitti (`/health`, `/hello/:name`, `/time`, `/isim`). Sıradaki adım: `ders-02/OKU.md`'yi okumak ve 3 soruyu cevaplamak, sonra `not-api/` projesini kurup `GET /notes` yazmak. `POST /echo` ayrı yapılmayacak, aynı konu 3. adımda `POST /notes` ile işlenecek.
 
 **Öğrencinin zorlandığı konular:** (Claude buraya not düşer, tekrar ederken buna bakar.)
 
